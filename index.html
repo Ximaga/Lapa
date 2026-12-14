@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛАПА — Умный мяч для собак</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #F4F1EA;
+            --bg-sage: #D3DEC9;
+            --bg-forest: #31482D;
+            --accent-sand: #D2BA80;
+            --text-dark: #253323;
+            --text-muted: #526150;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.55;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid rgba(49, 72, 45, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.06em;
+            color: var(--bg-forest);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 26px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .btn-sand {
+            background-color: var(--accent-sand);
+            color: var(--text-dark);
+        }
+
+        .btn-forest {
+            background-color: var(--bg-forest);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 580px;
+            background-color: var(--bg-forest);
+            color: var(--white);
+        }
+
+        .hero-content {
+            padding: 64px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-content .eyebrow {
+            color: var(--accent-sand);
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 4vw, 48px);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 32px;
+            max-width: 420px;
+        }
+
+        .hero-price-tag {
+            margin-top: 24px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .hero-visual {
+            background-color: #263923;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        /* Иллюстрация умного мяча (CSS + SVG, чтобы работало без внешних фото) */
+        .ball-showcase {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ball-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px dashed rgba(210, 186, 128, 0.45);
+            border-radius: 50%;
+            animation: spin 18s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .smart-ball {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #869D7E, #586F51 65%, #3B4D36);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.35), inset -10px -12px 24px rgba(0, 0, 0, 0.25);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .smart-ball::after {
+            content: '';
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: #212A1F;
+            box-shadow: 0 0 0 4px rgba(210, 186, 128, 0.6);
+            transform: translate(36px, 12px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .bg-sage {
+            background-color: var(--bg-sage);
+        }
+
+        .bg-forest {
+            background-color: var(--bg-forest);
+            color: var(--white);
+        }
+
+        .section-header {
+            max-width: 640px;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(28px, 3.2vw, 38px);
+            margin-bottom: 14px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .bg-forest .section-header p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Grid 3 columns */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-sage);
+            padding: 32px 28px;
+            border-radius: 4px;
+        }
+
+        .card.dark {
+            background-color: var(--bg-forest);
+            color: var(--white);
+        }
+
+        .card-num {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .step-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: var(--bg-forest);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-item h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .step-item p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Comparison */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .compare-box {
+            padding: 36px;
+            border-radius: 4px;
+        }
+
+        .compare-box.old {
+            background-color: var(--bg-sage);
+        }
+
+        .compare-box.new {
+            background-color: var(--bg-forest);
+            color: var(--white);
+        }
+
+        .compare-box h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .compare-list {
+            list-style: none;
+        }
+
+        .compare-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+            font-size: 15px;
+        }
+
+        .compare-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Product Showcase / Order Card */
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid rgba(49, 72, 45, 0.15);
+            border-radius: 6px;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(37, 51, 35, 0.08);
+        }
+
+        .product-media {
+            background-color: var(--bg-sage);
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .product-badge {
+            background-color: var(--bg-forest);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
